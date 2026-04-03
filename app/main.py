@@ -1,0 +1,29 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.routers import auth_router, users_router, records_router, dashboard_router
+from app.core.exceptions import register_exception_handlers
+
+app = FastAPI(
+    title="Finance Dashboard API",
+    description="Role-based finance management system",
+    version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(auth_router)
+app.include_router(users_router)
+app.include_router(records_router)
+app.include_router(dashboard_router)
+
+register_exception_handlers(app)
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
