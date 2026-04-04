@@ -1,5 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.database import get_db
 from app.routers import auth_router, users_router, records_router, dashboard_router
 from app.core.exceptions import register_exception_handlers
 
