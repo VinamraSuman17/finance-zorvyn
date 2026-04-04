@@ -21,9 +21,15 @@ class Settings(BaseSettings):
             url = url.replace("postgres://", "postgresql+asyncpg://", 1)
         elif url.startswith("postgresql://"):
             url = url.replace("postgresql://", "postgresql+asyncpg://", 1)
-        elif not url.startswith("postgresql+asyncpg://"):
-            # Fallback for other formats if needed
-            pass
+        
+        # Add SSL requirement for Render Postgres
+        if "onrender.com" in url or "render.com" in url:
+            if "?" in url:
+                if "ssl" not in url:
+                    url += "&ssl=require"
+            else:
+                url += "?ssl=require"
+                
         return url
 
     class Config:
