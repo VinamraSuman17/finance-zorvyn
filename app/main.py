@@ -24,6 +24,10 @@ app.include_router(dashboard_router)
 
 register_exception_handlers(app)
 
+@app.get("/")
+async def root():
+    return {"message": "Finance Dashboard API is running", "docs": "/docs"}
+
 @app.get("/health")
 async def health():
     return {"status": "ok"}
